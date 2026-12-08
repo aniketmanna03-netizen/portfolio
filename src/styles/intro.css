@@ -1,0 +1,160 @@
+/* intro.css — Red & Black Midnight Shrine Cinematic */
+.intro-container {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--bg-0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 1s var(--ease-out-expo), visibility 1s;
+}
+
+.intro-container.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 650px;
+  padding: 2rem;
+}
+
+.intro-stamp-box {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--crimson-500);
+  padding: 1rem 2rem;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(21, 10, 14, 0.9), rgba(8, 3, 5, 0.95));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), var(--glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 260px;
+}
+
+.stamp-counter {
+  font-family: var(--font-mono);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--ember-300);
+  letter-spacing: 0.1em;
+}
+
+.stamp-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+/* Thin red progress bar */
+.loader-bar {
+  width: 100%;
+  height: 2px;
+  background: var(--bg-2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.loader-bar > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--crimson-600), var(--ember-300));
+  box-shadow: var(--glow);
+  transition: width 0.1s linear;
+}
+
+.intro-sumie-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.intro-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  letter-spacing: 0.12em;
+  color: var(--text);
+  text-shadow: 0 0 24px rgba(230, 58, 46, 0.4);
+}
+
+.intro-kanji-sub {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--shu-400);
+  letter-spacing: 0.3em;
+  margin-top: 0.25rem;
+}
+
+.intro-role {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-top: 1rem;
+  min-height: 1.5em;
+}
+
+.intro-tagline {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+.intro-enter-btn {
+  opacity: 0;
+  transform: scale(0.9);
+  margin-top: 1.5rem;
+  background: var(--crimson-500);
+  border: 1px solid var(--shu-400);
+  color: var(--text);
+  padding: 0.85rem 2.2rem;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--glow);
+  transition: all 0.25s;
+}
+
+.intro-enter-btn:hover {
+  background: var(--shu-400);
+  border-color: var(--ember-300);
+  box-shadow: 0 0 32px rgba(230, 58, 46, 0.6);
+}
+
+.intro-skip-btn {
+  position: absolute;
+  top: 2rem;
+  right: 2.5rem;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  padding: 0.5rem 1rem;
+  transition: color 0.3s;
+}
+
+.intro-skip-btn:hover {
+  color: var(--ember-300);
+}

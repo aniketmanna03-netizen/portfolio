@@ -1,0 +1,20 @@
+{
+  "name": "sakura-night-portfolio",
+  "version": "1.0.0",
+  "description": "SAKURA NIGHT — A Floating 3D Japanese Portfolio World for Aniket Manna",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lil-gui": "^0.21.0",
+    "three": "^0.170.0",
+    "vite": "^6.0.0"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.18.1"
+  }
+}

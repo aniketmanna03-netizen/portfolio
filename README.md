@@ -1,257 +1,162 @@
-# Aniket Manna — Portfolio
-
-> Cinematic 3D developer portfolio. Pure HTML & CSS — no JavaScript, no frameworks.
-
----
-
-## 🚀 Getting Started
-
-Just open `index.html` in any modern browser:
-
-```
-open index.html          # macOS
-start index.html         # Windows
-xdg-open index.html      # Linux
-```
-
-No build step, no server, no dependencies. Works offline.
-
-> **Tip:** For the Google Fonts to load (`Space Grotesk` and `JetBrains Mono`), you need an internet connection on first open. The fonts then cache automatically.
+# 🌸 SAKURA NIGHT (桜夜)
+### A Floating 3D Japanese Portfolio World for Aniket Manna
+**Role:** AI & Machine Learning Enthusiast | Aspiring Software Developer  
+**Tagline:** *“Building ideas into intelligent solutions.”*  
+**Location:** Pune, Maharashtra, India
 
 ---
 
-## 📁 File Structure
+## ⛩️ Concept & Vision
+**SAKURA NIGHT** is a one-of-a-kind, Awwwards-caliber personal portfolio designed as an interactive, continuous 3D night world. Floating procedural islands, a giant glowing moon with procedural craters, a misty Mt. Fuji silhouette, torii gates, stone lanterns, rising paper lanterns, and a majestic glowing central Sakura Tree immerse the visitor. 
 
+Pink sakura petals (or autumn maple leaves) drift constantly through the garden with GPU-instanced physics and wind-swirl cursor repulsion. There is no standard flat page scrolling: each branch of the sakura tree serves as an interactive portal to a distinct section of Aniket's work, education, and passions.
+
+---
+
+## 🎨 Dual Theme System (Sakura Night ↔ Ember Autumn)
+Press **`T`** or click the theme switcher in the top-right HUD to trigger a 1.4s animated radial wipe transition:
+- **Sakura Night (Default):** Deep midnight violet (`#07060f` → `#140b2b`), luminous sakura pinks (`#ff8fc1`, `#ffb7d5`), and moonlight violet (`#f4eefc`).
+- **Ember Autumn:** Rich smoky charcoal (`#0b0605` → `#1c0d07`), warm amber/gold (`#ff7a30`, `#ffb347`), and fiery crimson (`#e63946`).
+- **Dynamic Shader Morphing:** The GPU petal shader smoothly morphs from notched sakura petals into 5-lobed *momiji* maple leaves, background stars shift to embers, the tree foliage shifts to autumn hues, and lantern glows warm up.
+
+---
+
+## 📁 Project Architecture
 ```
 Portfolio/
-├── index.html        ← All page structure, sections, toolkit, and content
-├── style.css         ← Midnight Purple theme, 3D sculpture, toolkit, animations
-├── README.md         ← This file
-└── assets/
-    └── skills/       ← 3D vector logo assets (HTML5, CSS3, Python, C++, Git, GitHub)
-        ├── html5.svg
-        ├── css3.svg
-        ├── python.svg
-        ├── cpp.svg
-        ├── git.svg
-        └── github.svg
+├── index.html                   # Master entrypoint (SEO, OpenGraph, Favicon, HUD)
+├── package.json                 # Three.js, GSAP, Vite
+├── vite.config.js               # Dev server & bundling config
+├── netlify.toml                 # Netlify deployment configuration & cache headers
+├── public/
+│   ├── favicon.svg              # Sakura petal SVG vector favicon
+│   └── assets/
+│       ├── aniket-original.jpg  # Copied from original upload
+│       ├── aniket-800.webp      # Precision-cropped 800x800 upper-torso portrait
+│       ├── aniket-1200.webp     # High-resolution 1200x1200 portrait
+│       ├── aniket-fallback.jpg  # Fallback JPEG portrait
+│       └── resume.pdf           # (Place your PDF here to auto-activate the Resume button)
+└── src/
+    ├── main.js                  # Master application orchestrator & 60fps render loop
+    ├── content.js               # SINGLE SOURCE OF TRUTH (All facts, bio, projects & TODOs)
+    ├── themes.js                # Dual-palette color definition & shader uniform maps
+    ├── world/
+    │   ├── scene.js             # Three.js scene, camera, resize, rolling 60-frame adaptive DPR
+    │   ├── moon.js              # Procedural crater shader + Fresnel glow + 5-click easter egg
+    │   ├── background.js        # Sky gradient, Mt. Fuji silhouette, drifting mist, starfield
+    │   ├── islands.js           # Floating rock islands, Torii gate, glowing stone lanterns
+    │   ├── tree.js              # Merged procedural trunk, 7 branches & interactive glowing buds
+    │   ├── petals.js            # GPU instanced petals/leaves + cursor wind repulsion + storm event
+    │   └── lanterns.js          # Drifting instanced paper lanterns with warm candle flicker
+    ├── intro/
+    │   └── intro.js             # 6.5s master GSAP prologue (stamp counter, ripple, sumi-e reveal)
+    ├── branches/
+    │   └── manager.js           # 3D raycasting, curved fly paths, and 7 signature openings
+    ├── games/
+    │   ├── arcade.js            # Shrine arcade modal hub, high scores in localStorage, Konami code
+    │   ├── audio.js             # Procedural WebAudio synthesizer (zen chimes, whooshes, blips)
+    │   ├── petalCatch.js        # Game 1: 45s basket catch with combo multiplier & thorny twigs
+    │   ├── neonSnake.js         # Game 2: Neon snake eating code keywords (def, for, if, while)
+    │   ├── codeNinja.js         # Game 3: Type-to-slice parabolic keywords with ink slash
+    │   └── moonMemory.js        # Game 4: 8-pair lunar tech matching game
+    ├── ui/
+    │   ├── cursor.js            # Contextual magnetic cursor, petal trail & click bursts
+    │   ├── float.js             # Pointer depth parallax & device orientation gyroscope
+    │   └── quickview.js         # Accessible classic scrollable portfolio view for recruiters
+    └── styles/
+        ├── main.css             # Base reset, CSS custom properties & canvas
+        ├── intro.css            # Cinematic prologue styling & stamp counter
+        ├── panels.css           # 3D flip card, coverflow, makimono scroll, origami letter
+        ├── cursor.css           # Cursor rings & contextual tags
+        ├── games.css            # Arcade modal & canvas HUD
+        └── quickview.css        # Clean, responsive standard portfolio view
 ```
 
 ---
 
-## ✏️ How to Edit
+## 🛠️ How to Edit Content & Customise
 
-### Personal Information
+### 1. Updating Facts & Projects (`src/content.js`)
+All content displayed across the 3D world and Quick View is driven by **one single file**: `src/content.js`.
+- Open `src/content.js` in your editor.
+- Update your bio, college program name, graduation year, project details, and skills.
+- To set skill proficiencies, assign a number from `0` to `100` to the `level` property (e.g. `level: 85`). While `level: null`, proficiency meters stay hidden with no fabricated numbers.
+- To add project links, replace `null` with your actual GitHub or live demo URLs in `repoUrl` and `demoUrl`. The buttons will automatically transform from disabled TODOs into active links.
 
-Edit these values directly in **`index.html`**:
+### 2. Updating Your Profile Photo
+Your portrait is already cropped and saved in `public/assets/`:
+- `public/assets/aniket-800.webp` (800x800 for cards)
+- `public/assets/aniket-1200.webp` (1200x1200 high-res)
+- `public/assets/aniket-fallback.jpg` (JPEG fallback)
+If you wish to update it in the future, simply replace these files with your new square portrait.
 
-| What to change | Where to find it |
-|---|---|
-| Name, role, bio | Hero section (`#hero`) and About section (`#about`) |
-| Email address | Hero buttons, Contact section (`#contact`), `<meta>` tags |
-| GitHub URL | Nav, Hero buttons, GitHub section (`#github`), Contact |
-| LinkedIn URL | Contact section — replace `[ Add your LinkedIn URL ]` |
-| College / Location | About section `.edu-card` |
-| Project details | Projects section (`#projects`) — cards 01, 02, 03 |
-| Timeline milestones | Journey section (`#journey`) — `.tl-item` blocks |
-| GitHub repo cards | GitHub section — `.repo-card` blocks |
-| Achievements | GitHub section — `.ach-item` blocks |
+### 3. Adding Your Resume (PDF)
+- Place your compiled PDF resume at `public/assets/resume.pdf`.
+- The portfolio automatically detects the resume and switches the button from `"Resume — coming soon"` (disabled) to `"View Resume (PDF)"` (active).
 
 ---
 
-### Colors (CSS Variables)
+## 🚀 How to Run Locally
 
-All colors are defined at the top of **`style.css`** as CSS custom properties. Edit them in `:root {}`:
+```bash
+# 1. Install dependencies
+npm install
 
-```css
-:root {
-  --bg:            #0B0714;    /* Deep Midnight Purple */
-  --bg-secondary:  #171126;    /* Secondary cosmic surface */
-  --bg-card:       #171126;    /* Glassmorphic card surface */
-  --text:          #F5F3FF;    /* Soft White */
-  --muted:         #9D8FC7;    /* Cosmic Lavender */
-  --accent-lime:   #A78BFA;    /* Accent Purple */
-  --accent-blue:   #67E8F9;    /* Electric Cyan */
-  --accent-violet: #C084FC;    /* Electric Violet */
-  --border:        #2D1F5E;    /* Deep Purple border */
-  --border-light:  #3D2A7A;    /* Lighter Purple border */
-}
+# 2. Start Vite development server
+npm run dev
+
+# 3. View in browser
+# Open http://localhost:5173
+# Append ?fps to the URL to monitor real-time frame rates: http://localhost:5173/?fps
+
+# 4. Create production build
+npm run build
 ```
 
 ---
 
-### Typography
+## 🌐 Deploying to Netlify via GitHub
 
-Fonts are imported via Google Fonts at the top of `style.css`:
+The project is fully Netlify-ready out of the box with `netlify.toml` and built-in Netlify Forms for the contact section.
 
-```css
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap');
-```
-
-Font variables:
-```css
---font-display: 'Space Grotesk', system-ui, sans-serif;  /* Headings */
---font-mono:    'JetBrains Mono', 'Courier New', monospace; /* Code, labels */
-```
-
----
-
-### Adding a New Project
-
-Copy and paste a project card block inside the `.projects-grid` in `index.html`:
-
-```html
-<article class="project-card" role="listitem">
-  <div class="proj-num" aria-hidden="true">04</div>
-  <div class="proj-badge">STATUS</div>
-  <h3 class="proj-title">Your Project Title</h3>
-  <p class="proj-desc">Your project description here.</p>
-  <div class="proj-tech-stack">
-    <span class="tech-pill">HTML</span>
-    <span class="tech-pill">CSS</span>
-  </div>
-  <div class="proj-status">
-    <span class="status-dot"></span> Status text
-  </div>
-  <div class="proj-actions">
-    <a href="YOUR_GITHUB_URL" class="proj-link">View on GitHub →</a>
-  </div>
-</article>
-```
-
-> **Note:** The grid is set to `grid-template-columns: 1fr 1fr`. The featured card (`.project-card--featured`) spans 2 columns. New cards auto-flow into the grid.
+1. **Push your code to GitHub:**
+   ```bash
+   git add .
+   git commit -m "feat: SAKURA NIGHT 3D Japanese Portfolio World"
+   git push origin main
+   ```
+2. **Log into Netlify** ([netlify.com](https://www.netlify.com/)) and click **"Add new site" > "Import an existing project"**.
+3. **Select GitHub** and choose your repository: `aniketmanna03-netizen/portfolio`.
+4. Netlify will automatically detect settings from `netlify.toml`:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `dist`
+5. Click **"Deploy site"**. Netlify will build and deploy your site in seconds!
+6. **Contact Form Submissions:** Form entries from both the 3D origami letter and Quick View will automatically appear in your **Netlify Dashboard > Forms** tab with zero backend required.
 
 ---
 
-### Adding Timeline Milestones
-
-Inside the `.timeline` div in the journey section:
-
-```html
-<div class="tl-item" role="listitem">
-  <div class="tl-marker" aria-hidden="true">
-    <div class="tl-dot"></div>
-  </div>
-  <div class="tl-content">
-    <span class="tl-year">2026</span>
-    <h3 class="tl-title">Milestone Title</h3>
-    <p class="tl-desc">Description of what happened.</p>
-  </div>
-</div>
-```
-
-For active items add class `tl-item--active` and `tl-dot--active` / `tl-pulse--active`.  
-For future items add `tl-item--future` and `tl-dot--future`.
+## 🎮 Easter Eggs
+- **Petal Storm from the Moon:** Click the giant glowing moon **5 times** in succession to trigger a swirling petal storm across the garden!
+- **Konami Code:** Press `↑ ↑ ↓ ↓ ← → ← → B A` on your keyboard anywhere in the site to unleash the legendary petal storm accompanied by zen chimes!
 
 ---
 
-### Modifying the 3D Sculpture
+## 📝 Aniket's Content Checklist (Items to Fill)
 
-The sculpture is inside `#hero` in `.sculpture-wrapper`. Key things:
-
-- **Size**: Change `.sculpture-wrapper` width/height (default `440px × 440px`)
-- **Core cube size**: Change `.core` width/height (default `80px`)
-- **Ring sizes**: Change `.orbit-g1`, `.orbit-g2`, `.orbit-g3`, `.orbit-g4` width/height
-- **Animation speed**: Find the `animation` property on each element and change duration (e.g., `18s → 30s`)
-- **Colors**: Uses `var(--accent-lime)` and `var(--accent-blue)` — change via CSS variables
-
----
-
-### Animation Speed
-
-All animation durations are in `style.css` under section `17. ANIMATIONS & KEYFRAMES`. To slow everything down, search for each animation name and increase the `s` value. To disable all animations (e.g., for accessibility testing), add:
-
-```css
-* { animation: none !important; transition: none !important; }
-```
-
-> The site already respects `prefers-reduced-motion` — users who prefer reduced motion see no animations.
+| Section | Field | Current Value | Action Needed |
+| :--- | :--- | :--- | :--- |
+| **Education** | Program Name | `"TODO: Program Name"` | Enter your exact degree (e.g., B.Tech in CSE & AI) in `src/content.js` |
+| **Education** | Graduation Year | `"TODO: Expected Graduation Year"` | Enter expected graduation year (e.g., 2028) in `src/content.js` |
+| **Skills** | Skill Levels | `level: null` | Add numerical levels (1-100) when ready to display proficiency meters |
+| **Projects** | KisanLens AI Repo/Demo | `repoUrl: null, demoUrl: null` | Add GitHub link or demo URL once repository is public |
+| **Projects** | Restaurant Ordering Stack | `isPlannedStack: true` | Confirm final tech stack in `src/content.js` |
+| **Projects** | Restaurant Repo/Demo | `repoUrl: null, demoUrl: null` | Add GitHub link or demo URL |
+| **Projects** | Python Mini Projects Repo | `repoUrl: null` | Add repository link |
+| **Achievements**| ISH College Event | `"TODO: Full event name & date"` | Enter full name and year of ISH competition |
+| **Achievements**| Buildathons/Hackathons | `"TODO: Specific hackathon names"` | Add specific names and dates of hackathons attended |
+| **Learning** | AI/ML Topics | `"TODO: Specific topics"` | List specific AI areas (e.g., PyTorch, Transformers, Deep Learning) |
+| **Assets** | Resume PDF | Not present | Place `resume.pdf` into `public/assets/` |
 
 ---
 
-## 🛠 Technologies Used
-
-| Tech | Usage |
-|---|---|
-| **HTML5** | Semantic structure, accessibility attributes |
-| **CSS3** | All layout, animation, 3D transforms, visual design |
-| **Google Fonts** | `Space Grotesk` (display) + `JetBrains Mono` (mono) via CDN |
-| **CSS Custom Properties** | Theming, color palette management |
-| **CSS Grid & Flexbox** | Layout system |
-| **CSS 3D Transforms** | Hero sculpture (`perspective`, `transform-style: preserve-3d`) |
-| **CSS Keyframe Animations** | All motion effects |
-| **CSS `backdrop-filter`** | Navigation glass effect |
-
-**No JavaScript. No frameworks. No build tools. No dependencies.**
-
----
-
-## 📐 Design System
-
-| Element | Value |
-|---|---|
-| Background | `#080909` |
-| Accent — Lime | `#C5FF4A` |
-| Accent — Blue | `#4AFFED` |
-| Accent — Violet | `#B57BFF` |
-| Display Font | Space Grotesk |
-| Mono Font | JetBrains Mono |
-| Border radius | `2–4px` (minimal) |
-| Style | Cinematic · Editorial · Minimal |
-
----
-
-## ♿ Accessibility
-
-- Semantic HTML (`header`, `nav`, `main`, `section`, `article`, `footer`)
-- All images and decorative elements have `aria-hidden="true"` or `aria-label`
-- Visible `:focus-visible` outlines (2px lime)
-- `prefers-reduced-motion` media query disables all animations
-- Descriptive link text throughout
-- Proper heading hierarchy `h1 → h2 → h3`
-- Color contrast meets WCAG AA for body text
-
----
-
-## 📱 Responsive Breakpoints
-
-| Breakpoint | Layout |
-|---|---|
-| `1440px+` | Full desktop layout, large sculpture |
-| `1200px` | Slightly reduced sculpture size |
-| `1024px` | Tablet — stacked hero, single column projects |
-| `768px` | Mobile — hamburger nav, single column all |
-| `480px` | Small mobile — vertical buttons |
-| `360px` | Very small — compact spacing |
-
----
-
-## 🗂 CSS Architecture
-
-The `style.css` is organized into clearly labelled sections:
-
-```
-1.  Google Fonts Import
-2.  CSS Variables & Reset
-3.  Typography
-4.  Navigation
-5.  Layout (Container & Section)
-6.  Buttons
-7.  Hero & 3D Sculpture
-8.  Digital Playground
-9.  About Section
-10. Skills Section
-11. Projects Section
-12. Journey Timeline
-13. GitHub Section
-14. Terminal Visual
-15. Contact Section
-16. Footer
-17. Animations & Keyframes
-18. Responsive (Media Queries)
-19. Prefers Reduced Motion
-```
-
----
-
-*Built with HTML & CSS · No JavaScript · No frameworks · © 2025 Aniket Manna*
+*Designed & engineered with precision for Aniket Manna.*

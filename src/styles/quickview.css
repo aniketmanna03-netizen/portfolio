@@ -1,0 +1,412 @@
+/* ==========================================================================
+   SAKURA NIGHT — QUICK VIEW (Accessible Classic Scrollable Portfolio)
+   ========================================================================== */
+
+#quick-view-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 60;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo), visibility 0.4s;
+  padding: 5rem 1.5rem 6rem;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#quick-view-container.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.qv-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+/* Quick View Header */
+.qv-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 3rem;
+  position: relative;
+}
+
+.qv-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.qv-avatar-wrap {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--crimson-500), var(--shu-400));
+  box-shadow: var(--glow);
+  flex-shrink: 0;
+}
+
+.qv-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.qv-title-group h1 {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.qv-title-group .qv-kanji {
+  font-family: var(--font-display);
+  color: var(--ember-300);
+  font-size: 1.25rem;
+  margin-left: 0.75rem;
+}
+
+.qv-role {
+  font-size: 1.1rem;
+  color: var(--ember-300);
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.qv-tagline {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.qv-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-top: 0.5rem;
+}
+
+.qv-bio-card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--crimson-500);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  backdrop-filter: blur(8px);
+  line-height: 1.8;
+  font-size: 1.05rem;
+  color: var(--text-dim);
+}
+
+.qv-social-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.qv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 1px solid var(--crimson-500);
+  background: transparent;
+  color: var(--text);
+}
+
+.qv-btn.primary {
+  background: var(--crimson-500);
+  color: var(--text);
+  font-weight: 700;
+  border-color: var(--shu-400);
+  box-shadow: var(--glow);
+}
+
+.qv-btn:hover {
+  box-shadow: var(--glow);
+  border-color: var(--ember-300);
+}
+.qv-btn.primary:hover {
+  background: var(--shu-400);
+}
+
+.qv-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Sections */
+.qv-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.qv-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+}
+
+.qv-section-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* Skills Grid */
+.qv-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.qv-skill-card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--crimson-500);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.qv-skill-card:hover {
+  border-color: var(--line-strong);
+  border-left-color: var(--shu-400);
+  box-shadow: var(--glow);
+  transform: translateY(-3px);
+}
+
+.qv-skill-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text);
+}
+
+.qv-skill-cat {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.qv-skill-desc {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* Projects Grid */
+.qv-projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.qv-project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--crimson-500);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.qv-project-card:hover {
+  border-color: var(--line-strong);
+  border-left-color: var(--shu-400);
+  box-shadow: var(--glow);
+  transform: translateY(-3px);
+}
+
+.qv-project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.qv-project-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.qv-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius);
+  background: rgba(193, 18, 31, 0.18);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.qv-badge.planned {
+  background: rgba(230, 58, 46, 0.15);
+  color: var(--ember-300);
+  border-color: var(--line);
+}
+
+.qv-project-desc {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.qv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.qv-chip {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  background: rgba(193, 18, 31, 0.16);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+}
+
+/* Timeline */
+.qv-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--line);
+}
+
+.qv-timeline-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.qv-timeline-node::before {
+  content: "";
+  position: absolute;
+  left: -1.95rem;
+  top: 0.4rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--crimson-500);
+  box-shadow: 0 0 10px rgba(230, 58, 46, 0.5);
+}
+
+.qv-node-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.qv-node-sub {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ember-300);
+}
+
+.qv-node-desc {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+/* Contact Block */
+.qv-contact-block {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--crimson-500);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.qv-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.qv-form-row {
+  display: flex;
+  gap: 1rem;
+}
+@media (max-width: 600px) {
+  .qv-form-row {
+    flex-direction: column;
+  }
+}
+
+.qv-input, .qv-textarea {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(8, 3, 5, 0.9);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.qv-input:focus, .qv-textarea:focus {
+  border-color: var(--ember-300);
+  box-shadow: var(--glow);
+}
+
+.qv-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
